@@ -7,7 +7,7 @@ const Contact = () => {
 
   // Fetch contact data from server on mount (if DB-driven)
   useEffect(() => {
-    fetch("http://localhost:5000/contact-data")
+    fetch("http://localhost:5001/contact-data")
       .then((res) => res.json())
       .then((data) => setContactData(data))
       .catch((err) => console.error("Error fetching contact data:", err));

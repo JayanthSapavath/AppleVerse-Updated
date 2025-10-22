@@ -20,15 +20,15 @@ const AdminDashboard = () => {
     try {
       if (tab === "main") {
         // GET active admins from server
-        const res = await axios.get("http://localhost:5000/admin/active-admins");
+        const res = await axios.get("http://localhost:5001/admin/active-admins");
         setMainAdmins(res.data);
       } else if (tab === "pending") {
         // GET pending requests
-        const res = await axios.get("http://localhost:5000/admin/pending-requests");
+        const res = await axios.get("http://localhost:5001/admin/pending-requests");
         setPendingRequests(res.data);
       } else if (tab === "rejected") {
         // GET rejected admins
-        const res = await axios.get("http://localhost:5000/admin/rejected-requests");
+        const res = await axios.get("http://localhost:5001/admin/rejected-requests");
         setRejectedAdmins(res.data);
       }
     } catch (err) {
@@ -40,7 +40,7 @@ const AdminDashboard = () => {
   // Approve => from pending to main
   const handleApprove = async (id) => {
     try {
-      await axios.post("http://localhost:5000/admin/approve-request", { requestId: id });
+      await axios.post("http://localhost:5001/admin/approve-request", { requestId: id });
       fetchData();
     } catch (err) {
       console.error(err);
@@ -51,7 +51,7 @@ const AdminDashboard = () => {
   // Reject => from pending or main => rejected
   const handleReject = async (id) => {
     try {
-      await axios.post("http://localhost:5000/admin/reject-request", { requestId: id });
+      await axios.post("http://localhost:5001/admin/reject-request", { requestId: id });
       fetchData();
     } catch (err) {
       console.error(err);
@@ -62,7 +62,7 @@ const AdminDashboard = () => {
   // Revoke => from main => rejected
   const handleRevoke = async (id) => {
     try {
-      await axios.post("http://localhost:5000/admin/revoke-access", { requestId: id });
+      await axios.post("http://localhost:5001/admin/revoke-access", { requestId: id });
       fetchData();
     } catch (err) {
       console.error(err);
@@ -73,7 +73,7 @@ const AdminDashboard = () => {
   // Accept => from rejected => main (reinstate)
   const handleAccept = async (id) => {
     try {
-      await axios.post("http://localhost:5000/admin/reinstate-request", { requestId: id });
+      await axios.post("http://localhost:5001/admin/reinstate-request", { requestId: id });
       fetchData();
     } catch (err) {
       console.error(err);

@@ -12,7 +12,7 @@ function AdminAppleDetails() {
   const [includeImages, setIncludeImages] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/apples/${id}`)
+    fetch(`http://localhost:5001/apples/${id}`)
       .then((res) => res.json())
       .then((data) => setApple(data))
       .catch((err) => console.error("Error fetching apple details:", err));
@@ -111,7 +111,7 @@ function AdminAppleDetails() {
         if (apple.images && apple.images.length > 0) {
           for (const imageFile of apple.images) {
             try {
-              const imageUrl = `http://localhost:5000/images/${imageFile}`;
+              const imageUrl = `http://localhost:5001/images/${imageFile}`;
               await addImageOnRight(imageUrl);
             } catch (error) {
               console.error("Error embedding image in PDF:", error);
@@ -120,7 +120,7 @@ function AdminAppleDetails() {
         } else {
           // If no images are present, embed a default image
           try {
-            const defaultImageUrl = "http://localhost:5000/images/default-apple.jpg";
+            const defaultImageUrl = "http://localhost:5001/images/default-apple.jpg";
             await addImageOnRight(defaultImageUrl);
           } catch (error) {
             console.error("Error embedding default image in PDF:", error);
@@ -152,7 +152,7 @@ function AdminAppleDetails() {
           {apple.images.map((imgFile, index) => (
             <img
               key={index}
-              src={`http://localhost:5000/images/${imgFile}`}
+              src={`http://localhost:5001/images/${imgFile}`}
               alt={apple.cultivar_name}
               className="admin-details-image"
             />
@@ -161,7 +161,7 @@ function AdminAppleDetails() {
       ) : (
         <div className="admin-details-images">
           <img
-            src="http://localhost:5000/images/default-apple.jpg"
+            src="http://localhost:5001/images/default-apple.jpg"
             alt="Default Apple"
             className="admin-details-image"
           />

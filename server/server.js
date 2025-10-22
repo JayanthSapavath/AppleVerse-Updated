@@ -3,11 +3,18 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const path = require("path");
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 const multer = require("multer");
 
 // Import signup handler and admin logic as before
 const handleSignupRequest = require("./signupHandler");
+
+// Import Image Storage service
+const ImageStorageService = require("./image-storage-service");
+const imageManagementAPI = require("./image-management-api");
+
+// Initialize Image Storage service
+const imageStorage = new ImageStorageService();
 const {
   Admin,
   listPendingRequests,
@@ -20,7 +27,7 @@ const {
 } = require("./adminHandler");
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 const corsOptions = {
   origin: "http://localhost:3000",
   credentials: true,
@@ -302,6 +309,33 @@ app.post("/admin/reinstate-request", reinstateRequest);
 
 // Serve images from the "images" folder
 app.use("/images", express.static(path.join(__dirname, "images")));
+
+// Serve profile pictures
+app.use("/uploads/profile-pictures", express.static(path.join(__dirname, "uploads/profile-pictures")));
+
+// Image management API routes
+app.use("/api/images", imageManagementAPI);
+
+// Profile picture management API routes
+const profilePictureRoutes = require("./routes/profilePicture");
+app.use("/api/profile-picture", profilePictureRoutes);
+
+// Legacy endpoint for backward compatibility
+app.get("/apple-image/:accession", async (req, res) => {
+  try {
+    const { accession } = req.params;
+    const imageUrl = await imageStorage.getImageUrl(accession);
+    
+    if (imageUrl) {
+      res.json({ imageUrl });
+    } else {
+      res.status(404).json({ error: "Image not found" });
+    }
+  } catch (error) {
+    console.error("Image storage error:", error);
+    res.status(500).json({ error: "Server error" });
+  }
+});
 
 // ---------------------------------------
 // Apple GET, PUT, DELETE routes

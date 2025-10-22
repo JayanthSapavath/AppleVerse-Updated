@@ -28,7 +28,7 @@ function Products() {
   // Fetch apples on mount
   useEffect(() => {
     axios
-      .get("http://localhost:5000/apples")
+      .get("http://localhost:5001/apples")
       .then((response) => {
         setApples(response.data);
       })
@@ -39,7 +39,7 @@ function Products() {
   const getUniqueValues = (arr, field) => {
     const setVals = new Set();
     arr.forEach((item) => {
-      const val = (item[field] || "").trim();
+      const val = String(item[field] || "").trim();
       if (val) setVals.add(val);
     });
     return Array.from(setVals).sort();
@@ -51,7 +51,7 @@ function Products() {
     return apples.filter((apple) => {
       // Basic text search across all fields
       const searchMatch = Object.keys(apple).some((key) =>
-        (apple[key] + "").toLowerCase().includes(lowerSearch)
+        String(apple[key] || "").toLowerCase().includes(lowerSearch)
       );
       if (!searchMatch) return false;
 
@@ -60,32 +60,32 @@ function Products() {
       if (filters.accession && apple.accession !== filters.accession) return false;
       if (
         filters.originCountry &&
-        (apple["e origin country"] || "").trim() !== filters.originCountry
+        String(apple["E Origin Country"] || "").trim() !== filters.originCountry
       )
         return false;
       if (
         filters.originProvince &&
-        (apple["e origin province"] || "").trim() !== filters.originProvince
+        String(apple["E Origin Province"] || "").trim() !== filters.originProvince
       )
         return false;
       if (
         filters.originCity &&
-        (apple["e origin city"] || "").trim() !== filters.originCity
+        String(apple["E Origin City"] || "").trim() !== filters.originCity
       )
         return false;
       if (
         filters.ePedigree &&
-        (apple["e pedigree"] || "").trim() !== filters.ePedigree
+        String(apple["E pedigree"] || "").trim() !== filters.ePedigree
       )
         return false;
       if (
         filters.eGenus &&
-        (apple["e genus"] || "").trim() !== filters.eGenus
+        String(apple["E GENUS"] || "").trim() !== filters.eGenus
       )
         return false;
       if (
         filters.eSpecies &&
-        (apple["e species"] || "").trim() !== filters.eSpecies
+        String(apple["E SPECIES"] || "").trim() !== filters.eSpecies
       )
         return false;
 
@@ -95,13 +95,13 @@ function Products() {
 
   // Cascading dropdown options (using same logic as Home.js)
   const acnoOptions = useMemo(() => getUniqueValues(filteredApples, "acno"), [filteredApples]);
-  const accessionOptions = useMemo(() => getUniqueValues(filteredApples, "accession"), [filteredApples]);
-  const originCountryOptions = useMemo(() => getUniqueValues(filteredApples, "e origin country"), [filteredApples]);
-  const originProvinceOptions = useMemo(() => getUniqueValues(filteredApples, "e origin province"), [filteredApples]);
-  const originCityOptions = useMemo(() => getUniqueValues(filteredApples, "e origin city"), [filteredApples]);
-  const ePedigreeOptions = useMemo(() => getUniqueValues(filteredApples, "e pedigree"), [filteredApples]);
-  const eGenusOptions = useMemo(() => getUniqueValues(filteredApples, "e genus"), [filteredApples]);
-  const eSpeciesOptions = useMemo(() => getUniqueValues(filteredApples, "e species"), [filteredApples]);
+  const accessionOptions = useMemo(() => getUniqueValues(filteredApples, "ACCESSION"), [filteredApples]);
+  const originCountryOptions = useMemo(() => getUniqueValues(filteredApples, "E Origin Country"), [filteredApples]);
+  const originProvinceOptions = useMemo(() => getUniqueValues(filteredApples, "E Origin Province"), [filteredApples]);
+  const originCityOptions = useMemo(() => getUniqueValues(filteredApples, "E Origin City"), [filteredApples]);
+  const ePedigreeOptions = useMemo(() => getUniqueValues(filteredApples, "E pedigree"), [filteredApples]);
+  const eGenusOptions = useMemo(() => getUniqueValues(filteredApples, "E GENUS"), [filteredApples]);
+  const eSpeciesOptions = useMemo(() => getUniqueValues(filteredApples, "E SPECIES"), [filteredApples]);
 
   const filterOptions = {
     acnoOptions,
@@ -169,14 +169,14 @@ function Products() {
   // Define columns for table view
   const columns = [
     { key: "acno", label: "ACNO" },
-    { key: "accession", label: "Accession" },
-    { key: "cultivar_name", label: "Cultivar Name" },
-    { key: "e origin country", label: "E Origin Country" },
-    { key: "e origin province", label: "E Origin Province" },
-    { key: "e origin city", label: "E Origin City" },
-    { key: "e pedigree", label: "E Pedigree" },
-    { key: "e genus", label: "E Genus" },
-    { key: "e species", label: "E Species" },
+    { key: "ACCESSION", label: "Accession" },
+    { key: "CULTIVAR NAME", label: "Cultivar Name" },
+    { key: "E Origin Country", label: "E Origin Country" },
+    { key: "E Origin Province", label: "E Origin Province" },
+    { key: "E Origin City", label: "E Origin City" },
+    { key: "E pedigree", label: "E Pedigree" },
+    { key: "E GENUS", label: "E Genus" },
+    { key: "E SPECIES", label: "E Species" },
   ];
 
   // Table view layout including ML recommendations
@@ -259,12 +259,12 @@ function Products() {
       >
         {apple.images && apple.images.length > 0 ? (
           <img
-            src={`http://localhost:5000/images/${apple.images[0]}`}
+            src={`http://localhost:5001/images/${apple.images[0]}`}
             alt={apple.cultivar_name}
           />
         ) : (
           <img
-            src="http://localhost:5000/images/default-apple.jpg"
+            src="http://localhost:5001/images/default-apple.jpg"
             alt="Default Apple"
             className="default-image"
           />

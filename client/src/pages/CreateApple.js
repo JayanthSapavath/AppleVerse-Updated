@@ -12,11 +12,11 @@ const CreateApple = () => {
     acno: "",
     accession: "",
     cultivar_name: "",
-    "e origin country": "",
-    "e origin province": "",
-    "e origin city": "",
-    "e genus": "",
-    "e species": "",
+    "E Origin Country": "",
+    "E Origin Province": "",
+    "E Origin City": "",
+    "E GENUS": "",
+    "E SPECIES": "",
   });
 
   // For image files
@@ -52,7 +52,7 @@ const CreateApple = () => {
       }
 
       // Send the POST request to your server endpoint
-      await axios.post("http://localhost:5000/apples", data, {
+      await axios.post("http://localhost:5001/apples", data, {
         headers: { "Content-Type": "multipart/form-data" },
       });
       alert("Apple created successfully!");
@@ -81,7 +81,7 @@ const CreateApple = () => {
           <label>Accession:</label>
           <input
             type="text"
-            name="accession"
+            name="ACCESSION"
             value={formData.accession}
             onChange={handleInputChange}
             required
@@ -91,7 +91,7 @@ const CreateApple = () => {
           <label>Cultivar Name:</label>
           <input
             type="text"
-            name="cultivar_name"
+            name="CULTIVAR NAME"
             value={formData.cultivar_name}
             onChange={handleInputChange}
             required
@@ -101,8 +101,8 @@ const CreateApple = () => {
           <label>E Origin Country:</label>
           <input
             type="text"
-            name="e origin country"
-            value={formData["e origin country"]}
+            name="E Origin Country"
+            value={formData["E Origin Country"]}
             onChange={handleInputChange}
           />
         </div>
@@ -110,8 +110,8 @@ const CreateApple = () => {
           <label>E Origin Province:</label>
           <input
             type="text"
-            name="e origin province"
-            value={formData["e origin province"]}
+            name="E Origin Province"
+            value={formData["E Origin Province"]}
             onChange={handleInputChange}
           />
         </div>
@@ -119,8 +119,8 @@ const CreateApple = () => {
           <label>E Origin City:</label>
           <input
             type="text"
-            name="e origin city"
-            value={formData["e origin city"]}
+            name="E Origin City"
+            value={formData["E Origin City"]}
             onChange={handleInputChange}
           />
         </div>
@@ -128,8 +128,8 @@ const CreateApple = () => {
           <label>E Genus:</label>
           <input
             type="text"
-            name="e genus"
-            value={formData["e genus"]}
+            name="E GENUS"
+            value={formData["E GENUS"]}
             onChange={handleInputChange}
           />
         </div>
@@ -137,8 +137,8 @@ const CreateApple = () => {
           <label>E Species:</label>
           <input
             type="text"
-            name="e species"
-            value={formData["e species"]}
+            name="E SPECIES"
+            value={formData["E SPECIES"]}
             onChange={handleInputChange}
           />
         </div>

@@ -1,0 +1,12 @@
+# Image Storage Configuration
+# Choose storage mode: 'local', 'cloud', or 'hybrid' (recommended)
+IMAGE_STORAGE_MODE=hybrid
+
+# Google Drive Configuration (for cloud/hybrid modes)
+# Get file IDs from your Google Drive folders
+# Format: https://drive.google.com/uc?export=view&id=FILE_ID
+
+# Existing Email Configuration
+SENDGRID_API_KEY=your_sendgrid_key
+EMAIL_ADMIN=your_admin_email
+EMAIL_FROM=your_from_email

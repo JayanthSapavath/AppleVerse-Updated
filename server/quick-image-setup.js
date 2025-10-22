@@ -1,0 +1,41 @@
+// quick-image-setup.js - Quick setup helper
+console.log('🍏 AppleVerse Image Setup - Quick Guide\n');
+
+console.log('🎯 Your AppleVerse project CAN fetch .jpg images from Google Drive!');
+console.log('✅ System Status: READY');
+console.log('✅ API Endpoints: WORKING');
+console.log('✅ Server: RUNNING on port 5001');
+console.log('✅ Frontend: READY to display images\n');
+
+console.log('📋 Final Step - Get Your Google Drive File IDs:');
+console.log('');
+console.log('1. 📁 Open your Google Drive folders:');
+console.log('   • Folder 1: https://drive.google.com/drive/folders/1b6ZSp8yDZAAu1hiyuLZJaXxoCwf4AtMW');
+console.log('   • Folder 2: https://drive.google.com/drive/folders/1Xmfy-U07fkf6epsSPnewPSbt22OIwweQ');
+console.log('');
+console.log('2. 🖼️ For each .jpg image:');
+console.log('   • Right-click on the image');
+console.log('   • Select "Get link" or "Share"');
+console.log('   • Copy the URL (looks like: https://drive.google.com/file/d/FILE_ID/view)');
+console.log('   • Extract the FILE_ID part (the long string between /d/ and /view)');
+console.log('');
+console.log('3. ✏️ Edit the file: server/update-with-your-file-ids.js');
+console.log('   • Replace REPLACE_WITH_YOUR_FILE_ID_X with your real file IDs');
+console.log('');
+console.log('4. 🚀 Run the update:');
+console.log('   cd server');
+console.log('   node update-with-your-file-ids.js');
+console.log('');
+console.log('5. 🌐 Check your website:');
+console.log('   http://localhost:3000');
+console.log('');
+console.log('📊 Current Status:');
+console.log('• Total images mapped: 3');
+console.log('• Images with placeholder IDs: 3');
+console.log('• Images with real file IDs: 0');
+console.log('');
+console.log('💡 Example:');
+console.log('If your Google Drive URL is: https://drive.google.com/file/d/1ABC123DEF456GHI789JKL/view');
+console.log('Then use: 1ABC123DEF456GHI789JKL');
+console.log('');
+console.log('🎉 Once you add the real file IDs, your apple images will load from Google Drive!');

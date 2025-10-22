@@ -16,7 +16,7 @@ const AdminLogin = () => {
     e.preventDefault();
     try {
       // POST to the admin login route
-      const response = await axios.post("http://localhost:5000/admin/login", {
+      const response = await axios.post("http://localhost:5001/admin/login", {
         email,
         password,
       });

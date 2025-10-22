@@ -7,7 +7,7 @@ const AdminContact = () => {
   const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
-    fetch("http://localhost:5000/contact-data")
+    fetch("http://localhost:5001/contact-data")
       .then((res) => res.json())
       .then((data) => setContactData(data))
       .catch((err) => console.error("Error fetching contact data:", err));
@@ -16,7 +16,7 @@ const AdminContact = () => {
   // Save changes to server
   const handleSave = async () => {
     try {
-      const response = await fetch("http://localhost:5000/contact-data", {
+      const response = await fetch("http://localhost:5001/contact-data", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(contactData),

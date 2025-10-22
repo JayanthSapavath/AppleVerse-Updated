@@ -1,0 +1,374 @@
+# 🔐 AppleVerse Authentication Flow
+
+═══════════════════════════════════════════════════════════════════════════
+                         USER SIGNUP FLOW
+═══════════════════════════════════════════════════════════════════════════
+
+┌─────────────────┐
+│  User visits    │
+│  /user-signup   │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Fill Signup Form:                  │
+│  • Name                              │
+│  • Email (e.g., user@gmail.com)     │
+│  • Password (min 6 chars)           │
+│  • Confirm Password                 │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Click "Create Account"              │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Firebase Process:                   │
+│  1. Create user account ✅           │
+│  2. Send verification email 📧       │
+│  3. Return success                   │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Success Screen Shows:               │
+│  ✅ Account Created Successfully!    │
+│  📧 Verification Email Sent!         │
+│  "Check your inbox at user@gmail..." │
+└────────┬────────────────────────────┘
+         │
+         │ (Auto-redirect after 3 seconds)
+         ▼
+┌─────────────────┐
+│  Redirected to  │
+│   /signin page  │
+└─────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+                         EMAIL VERIFICATION FLOW
+═══════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────┐
+│  User checks email inbox             │
+│  (Check spam if not in inbox!)       │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Receives email from Firebase:       │
+│  Subject: "Verify your email"        │
+│  From: "noreply@<project>.com"      │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Clicks verification link in email   │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Browser opens Firebase page         │
+│  "Your email has been verified! ✅"  │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Email is now verified in Firebase   │
+│  emailVerified = true ✅             │
+└─────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+                         SIGN IN FLOW (UNVERIFIED)
+═══════════════════════════════════════════════════════════════════════════
+
+┌─────────────────┐
+│  User visits    │
+│   /signin page  │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Enter Credentials:                  │
+│  • Email: user@gmail.com            │
+│  • Password: ******                 │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Click "Sign In"                     │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Firebase validates credentials      │
+│  ✅ Email/Password correct           │
+│  ⚠️  Email NOT verified              │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  User signed in successfully         │
+│  Redirected to home page            │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌══════════════════════════════════════════════════════════════┐
+║  🟧 ORANGE VERIFICATION BANNER APPEARS:                      ║
+║                                                              ║
+║  📧 Verify Your Email                                        ║
+║  Please verify user@gmail.com to unlock full features       ║
+║  Check your inbox for a verification link.                  ║
+║                                                              ║
+║  [ I've Verified ]  [ Resend Email ]                        ║
+╚══════════════════════════════════════════════════════════════╝
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  User can browse pages with banner   │
+│  Banner stays on all pages          │
+│  Auto-checks every 5 seconds        │
+└─────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+                         VERIFICATION COMPLETE FLOW
+═══════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────┐
+│  User clicks verification link       │
+│  in email (from earlier step)       │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Email verified! ✅                  │
+│  emailVerified = true               │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  User returns to app                 │
+│  Banner still showing                │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  User clicks "I've Verified" button  │
+│  OR waits 5 seconds for auto-check  │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  App checks verification status:     │
+│  • Reloads user from Firebase       │
+│  • Checks emailVerified field       │
+│  • emailVerified = true ✅          │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌══════════════════════════════════════════════════════════════┐
+║  🎉 SUCCESS MESSAGE SHOWS:                                   ║
+║  "🎉 Email verified successfully!"                           ║
+╚════════════════════════════════════════════════════════════╝
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Banner disappears                   │
+│  Page refreshes                     │
+│  Full access granted ✅             │
+└─────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+                    SIGN IN FLOW (VERIFIED USER)
+═══════════════════════════════════════════════════════════════════════════
+
+┌─────────────────┐
+│  User visits    │
+│   /signin page  │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Enter Credentials                   │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Firebase validates:                 │
+│  ✅ Email/Password correct           │
+│  ✅ Email verified                   │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Signed in successfully              │
+│  Redirected to home page            │
+│  NO verification banner ✅          │
+│  Full access to all features        │
+└─────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+                         FORGOT PASSWORD FLOW
+═══════════════════════════════════════════════════════════════════════════
+
+┌─────────────────┐
+│  User on        │
+│  /signin page   │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Clicks "Forgot password?" button    │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌══════════════════════════════════════════════════════════════┐
+║  MODAL APPEARS:                                              ║
+║                                                              ║
+║  Reset Password                                              ║
+║  Enter your email address and we'll send you a link...      ║
+║                                                              ║
+║  [Email input field]                                        ║
+║                                                              ║
+║  [ Cancel ]  [ Send Reset Email ]                           ║
+╚══════════════════════════════════════════════════════════════╝
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  User enters email                   │
+│  Clicks "Send Reset Email"          │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Firebase sends password reset email │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌══════════════════════════════════════════════════════════════┐
+║  SUCCESS MESSAGE:                                            ║
+║  ✅ Reset Email Sent!                                        ║
+║  Check your email for a password reset link.                ║
+╚══════════════════════════════════════════════════════════════╝
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  User checks email                   │
+│  Clicks password reset link         │
+│  Sets new password                  │
+│  Signs in with new password ✅      │
+└─────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+                    RESEND VERIFICATION EMAIL FLOW
+═══════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────┐
+│  User sees verification banner       │
+│  Email not received                 │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Clicks "Resend Email" button        │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Firebase sends new verification     │
+│  email to user's address            │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌═════════════════════════════════════════════════════════════┐
+║  SUCCESS MESSAGE IN BANNER:                                 ║
+║  "✅ Verification email sent! Check your inbox."            ║
+╚═════════════════════════════════════════════════════════════╝
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  User checks email again             │
+│  Follows verification process       │
+└─────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+                    FAKE EMAIL BLOCKING FLOW
+═══════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────┐
+│  User tries to sign up with:        │
+│  fake@test.com                      │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Firebase accepts (valid format)     │
+│  Creates account                    │
+│  Tries to send verification email   │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  Email bounces ❌                    │
+│  (fake@test.com doesn't exist)      │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────┐
+│  User signs in                       │
+│  Verification banner appears        │
+│  emailVerified = false              │
+└────────┬────────────────────────────┘
+         │
+         ▼
+┌═════════════════════════════════════════════════════════════┐
+║  BANNER STAYS FOREVER:                                      ║
+║  📧 Verify Your Email                                        ║
+║  Please verify fake@test.com...                             ║
+║                                                             ║
+║  [ I've Verified ]  [ Resend Email ]                        ║
+╚═════════════════════════════════════════════════════════════╝
+         │
+         │  User can't verify (email doesn't exist)
+         │  Banner never goes away
+         │  Limited access only
+         ▼
+┌─────────────────────────────────────┐
+│  🚫 FAKE EMAIL BLOCKED! ✅           │
+│  Can't verify = Can't get full acc  │
+└─────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+                         SUMMARY
+═══════════════════════════════════════════════════════════════════════════
+
+✅ REAL EMAIL:
+   Sign Up → Receive Email → Verify → Sign In → Full Access
+
+❌ FAKE EMAIL:
+   Sign Up → Email Bounces → Can't Verify → Banner Stays → Limited Access
+
+🔒 SECURITY:
+   • Firebase validates email format
+   • Verification email auto-sent
+   • Can't verify fake emails
+   • Banner reminds unverified users
+   • Real-time status checking
+
+🎯 USER EXPERIENCE:
+   • Smooth signup process
+   • Clear success messages
+   • Helpful verification banner
+   • Resend email option
+   • Auto-refresh checking
+
+═══════════════════════════════════════════════════════════════════════════

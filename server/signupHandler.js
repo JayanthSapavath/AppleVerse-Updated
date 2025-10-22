@@ -1,6 +1,6 @@
 // signupHandler.js
 const mongoose = require("mongoose");
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 const sgMail = require("@sendgrid/mail");
 require("dotenv").config();
 

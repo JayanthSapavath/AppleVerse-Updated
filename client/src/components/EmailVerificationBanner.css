@@ -1,0 +1,203 @@
+/* Email Verification Banner */
+.email-verification-banner {
+  position: fixed;
+  top: 80px; /* Below navbar */
+  left: 0;
+  right: 0;
+  background: linear-gradient(135deg, #ffa502, #ff6348);
+  color: white;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.banner-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.banner-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.banner-text {
+  flex: 1;
+  min-width: 250px;
+}
+
+.banner-text h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 0.3rem 0;
+  color: white;
+}
+
+.banner-text p {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  margin: 0;
+  opacity: 0.95;
+  line-height: 1.4;
+}
+
+.banner-text strong {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.banner-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-verify-check,
+.btn-verify-resend {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-verify-check {
+  background: white;
+  color: #ff6348;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-verify-check:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-verify-resend {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+.btn-verify-resend:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.btn-verify-resend:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.verification-message {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 2rem 1rem 2rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.verification-message.success {
+  color: #d4edda;
+}
+
+.verification-message.error {
+  color: #fff3cd;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .email-verification-banner {
+    top: 70px; /* Adjust for mobile navbar */
+  }
+
+  .banner-content {
+    padding: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .banner-icon {
+    font-size: 1.5rem;
+  }
+
+  .banner-text h4 {
+    font-size: 1rem;
+  }
+
+  .banner-text p {
+    font-size: 0.85rem;
+  }
+
+  .banner-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .btn-verify-check,
+  .btn-verify-resend {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+  }
+
+  .verification-message {
+    padding: 0.5rem 1rem 1rem 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Print - hide banner */
+@media print {
+  .email-verification-banner {
+    display: none;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .email-verification-banner,
+  .verification-message {
+    animation: none;
+  }
+
+  .btn-verify-check:hover {
+    transform: none;
+  }
+}

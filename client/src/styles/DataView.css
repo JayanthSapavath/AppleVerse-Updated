@@ -1,0 +1,70 @@
+/* ===== Virtualized Table (react-window) ===== */
+
+.vt-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+  }
+  
+  /* Header row (column titles) */
+  .vt-header {
+    display: grid;
+    grid-template-columns: 8% 12% 16% 12% 12% 12% 12% 8% 8%;
+    background: #111827;
+    color: #fff;
+    font-weight: 600;
+    padding: 12px 0;
+    text-align: left;
+    border-bottom: 2px solid #374151;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  
+  /* Column headers */
+  .vt-th {
+    padding-left: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  /* Data rows */
+  .vt-row {
+    display: grid;
+    grid-template-columns: 8% 12% 16% 12% 12% 12% 12% 8% 8%;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .vt-row:hover { background-color: #f9fafb; }
+  
+  /* Cells */
+  .vt-cell {
+    padding: 10px 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    color: #1f2937;
+  }
+  
+  /* Section headers (e.g., “Result”, “You might also like”) */
+  .vt-row-hdr { background-color: #f3f4f6; font-weight: 600; color: #111827; }
+  .vt-hdr { grid-column: 1 / -1; padding: 10px 14px; font-size: 15px; border-bottom: 1px solid #d1d5db; }
+  
+  /* Ensure react-window list behaves */
+  .vt-list { outline: none; }
+  
+  /* Optional: small-screen tweak */
+  @media (max-width: 1024px) {
+    .vt-header,
+    .vt-row {
+      /* adjust as needed if you want different distribution on smaller screens */
+      grid-template-columns: 14% 14% 18% 12% 12% 12% 10% 8%;
+    }
+  }
+  

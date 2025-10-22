@@ -18,7 +18,7 @@ function AdminProductDetails() {
   useEffect(() => {
     // Fetch the apple by ID
     axios
-      .get(`http://localhost:5000/apples/${id}`)
+      .get(`http://localhost:5001/apples/${id}`)
       .then((res) => setAppleData(res.data))
       .catch((err) => setError("Error fetching apple details"));
   }, [id]);
@@ -86,7 +86,7 @@ function AdminProductDetails() {
     setError("");
     setSuccessMsg("");
     try {
-      await axios.put(`http://localhost:5000/apples/${id}`, appleData);
+      await axios.put(`http://localhost:5001/apples/${id}`, appleData);
       setSuccessMsg("Changes saved successfully!");
     } catch (err) {
       console.error(err);
@@ -100,7 +100,7 @@ function AdminProductDetails() {
       return;
     }
     try {
-      await axios.delete(`http://localhost:5000/apples/${id}`);
+      await axios.delete(`http://localhost:5001/apples/${id}`);
       alert("Apple record deleted!");
       navigate("/admin-home"); // or admin-products
     } catch (err) {

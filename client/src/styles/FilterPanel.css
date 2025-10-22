@@ -6,12 +6,13 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
   padding: 15px;
-  margin-bottom: 20px;
+  margin-bottom: 0;
+  overflow: visible; /* Allow dropdowns to show */
 
   /* Use a responsive grid to arrange filter rows neatly */
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  grid-gap: 20px;
+  grid-template-columns: 1fr;
+  grid-gap: 16px;
 }
 
 /* Optional heading inside the filter panel */

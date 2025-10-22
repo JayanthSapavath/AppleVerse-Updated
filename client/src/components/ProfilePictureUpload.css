@@ -1,0 +1,258 @@
+/* ProfilePictureUpload.css */
+.profile-picture-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile-picture-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile-picture-display {
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.profile-picture-display:hover {
+  transform: scale(1.02);
+}
+
+.profile-picture-display.lg {
+  width: 120px;
+  height: 120px;
+}
+
+.profile-picture-display.md {
+  width: 80px;
+  height: 80px;
+}
+
+.profile-picture-display.sm {
+  width: 60px;
+  height: 60px;
+}
+
+.profile-picture-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-picture-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-picture-initials {
+  color: white;
+  font-weight: 600;
+  font-size: 1.5rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.upload-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 50%;
+}
+
+.profile-picture-display:hover .upload-overlay {
+  opacity: 1;
+}
+
+.upload-overlay.drag-active {
+  opacity: 1;
+  background: rgba(102, 126, 234, 0.8);
+}
+
+.upload-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+}
+
+.upload-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.upload-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.upload-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.profile-picture-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.upload-btn,
+.delete-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.upload-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.upload-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+}
+
+.delete-btn:hover:not(:disabled) {
+  background: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+.upload-btn:disabled,
+.delete-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.upload-error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ef4444;
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+  max-width: 300px;
+}
+
+.upload-error svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.upload-instructions {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.upload-instructions p {
+  margin: 0.25rem 0;
+}
+
+.upload-hint {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+/* Size variants */
+.profile-picture-upload.lg .profile-picture-display {
+  width: 120px;
+  height: 120px;
+}
+
+.profile-picture-upload.lg .profile-picture-initials {
+  font-size: 1.5rem;
+}
+
+.profile-picture-upload.md .profile-picture-display {
+  width: 80px;
+  height: 80px;
+}
+
+.profile-picture-upload.md .profile-picture-initials {
+  font-size: 1.25rem;
+}
+
+.profile-picture-upload.sm .profile-picture-display {
+  width: 60px;
+  height: 60px;
+}
+
+.profile-picture-upload.sm .profile-picture-initials {
+  font-size: 1rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .profile-picture-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .upload-btn,
+  .delete-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .upload-instructions {
+    font-size: 0.75rem;
+  }
+}
+

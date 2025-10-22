@@ -38,7 +38,7 @@ export default function ChangePassword() {
 
     try {
       // Make request to your server
-      const response = await axios.post("http://localhost:5000/admin/change-password", {
+      const response = await axios.post("http://localhost:5001/admin/change-password", {
         email: adminEmail,
         newPassword,
       });

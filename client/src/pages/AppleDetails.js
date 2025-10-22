@@ -11,7 +11,7 @@ function AppleDetails() {
   const [includeImages, setIncludeImages] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/apples/${id}`)
+    fetch(`http://localhost:5001/apples/${id}`)
       .then((res) => res.json())
       .then((data) => setApple(data))
       .catch((err) => console.error("Error fetching apple details:", err));
@@ -109,12 +109,12 @@ function AppleDetails() {
 
         if (apple.images && apple.images.length > 0) {
           for (const imageFile of apple.images) {
-            const imageUrl = `http://localhost:5000/images/${imageFile}`;
+            const imageUrl = `http://localhost:5001/images/${imageFile}`;
             await addImageOnRight(imageUrl);
           }
         } else {
           // Fallback if no images
-          const defaultImageUrl = "http://localhost:5000/images/default-apple.jpg";
+          const defaultImageUrl = "http://localhost:5001/images/default-apple.jpg";
           await addImageOnRight(defaultImageUrl);
         }
       }
@@ -149,7 +149,7 @@ function AppleDetails() {
           {apple.images.map((imgFile, index) => (
             <img
               key={index}
-              src={`http://localhost:5000/images/${imgFile}`}
+              src={`http://localhost:5001/images/${imgFile}`}
               alt={apple.cultivar_name}
               className="details-image"
             />
@@ -158,7 +158,7 @@ function AppleDetails() {
       ) : (
         <div className="details-images">
           <img
-            src="http://localhost:5000/images/default-apple.jpg"
+            src="http://localhost:5001/images/default-apple.jpg"
             alt="Default Apple"
             className="details-image"
           />
